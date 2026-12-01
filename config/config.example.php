@@ -10,5 +10,5 @@ return [
         'pass'    => '',
         'charset' => 'utf8mb4',
     ],
-    'site_name' => 'Webshop 3D Print',
+    'site_name' => 'Vormlab',
 ];
