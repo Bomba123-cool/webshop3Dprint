@@ -1,5 +1,5 @@
 <?php
-require __DIR__ . '/../src/bootstrap.php';
+require_once __DIR__ . '/../bootstrap.php';
 
 $page = [
     'title'       => 'Over ons en onze 3D-printdiensten',
@@ -18,7 +18,7 @@ $materials = [
 ];
 $dots = fn(int $n) => '<span class="dots" aria-label="' . $n . ' van 3">' . str_repeat('<i class="on"></i>', $n) . str_repeat('<i></i>', 3 - $n) . '</span>';
 
-require __DIR__ . '/../src/includes/header.php';
+require __DIR__ . '/../includes/header.php';
 ?>
 
 <section class="page-head">
@@ -167,4 +167,4 @@ require __DIR__ . '/../src/includes/header.php';
     </div>
 </section>
 
-<?php require __DIR__ . '/../src/includes/footer.php'; ?>
+<?php require __DIR__ . '/../includes/footer.php'; ?>

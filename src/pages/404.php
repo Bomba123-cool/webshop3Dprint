@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../src/bootstrap.php';
+require_once __DIR__ . '/../bootstrap.php';
 
 http_response_code(404);
 $page = [
@@ -9,7 +9,7 @@ $page = [
     'path'        => '',
 ];
 
-require __DIR__ . '/../src/includes/header.php';
+require __DIR__ . '/../includes/header.php';
 ?>
 
 <section class="notfound">
@@ -24,4 +24,4 @@ require __DIR__ . '/../src/includes/header.php';
     </div>
 </section>
 
-<?php require __DIR__ . '/../src/includes/footer.php'; ?>
+<?php require __DIR__ . '/../includes/footer.php'; ?>

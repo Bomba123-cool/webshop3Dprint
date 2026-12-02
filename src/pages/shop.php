@@ -1,5 +1,5 @@
 <?php
-require __DIR__ . '/../src/bootstrap.php';
+require_once __DIR__ . '/../bootstrap.php';
 
 $page = [
     'title'       => 'Webshop: 3D-geprinte producten kopen',
@@ -16,7 +16,7 @@ $materials = array_count_values(array_column($all, 'material'));
 ksort($materials);
 $maxPrice = (int) ceil(max(array_column($all, 'price')));
 
-require __DIR__ . '/../src/includes/header.php';
+require __DIR__ . '/../includes/header.php';
 ?>
 
 <section class="page-head">
@@ -106,7 +106,7 @@ require __DIR__ . '/../src/includes/header.php';
                 </div>
 
                 <div class="product-grid" id="product-grid">
-                    <?php foreach ($all as $product) { require __DIR__ . '/../src/includes/product-card.php'; } ?>
+                    <?php foreach ($all as $product) { require __DIR__ . '/../includes/product-card.php'; } ?>
                 </div>
 
                 <div class="empty glass" id="shop-empty" hidden>
@@ -119,4 +119,4 @@ require __DIR__ . '/../src/includes/header.php';
     </div>
 </section>
 
-<?php require __DIR__ . '/../src/includes/footer.php'; ?>
+<?php require __DIR__ . '/../includes/footer.php'; ?>

@@ -1,5 +1,5 @@
 <?php
-require __DIR__ . '/../src/bootstrap.php';
+require_once __DIR__ . '/../bootstrap.php';
 
 $page = [
     'title'       => 'Contact opnemen',
@@ -9,7 +9,7 @@ $page = [
 ];
 $subject = mb_substr(trim((string) ($_GET['onderwerp'] ?? '')), 0, 120);
 
-require __DIR__ . '/../src/includes/header.php';
+require __DIR__ . '/../includes/header.php';
 ?>
 
 <section class="page-head">
@@ -114,4 +114,4 @@ require __DIR__ . '/../src/includes/header.php';
     </div>
 </section>
 
-<?php require __DIR__ . '/../src/includes/footer.php'; ?>
+<?php require __DIR__ . '/../includes/footer.php'; ?>

@@ -1,5 +1,5 @@
 <?php
-require __DIR__ . '/../src/bootstrap.php';
+require_once __DIR__ . '/../bootstrap.php';
 
 $page = [
     'title'       => 'Offerte aanvragen voor 3D-printen op maat',
@@ -17,7 +17,7 @@ if ($fromProduct) {
 }
 $materials = ['Geen voorkeur / advies gewenst', 'PLA', 'PETG', 'ABS', 'TPU (flexibel)', 'Resin', 'Nylon'];
 
-require __DIR__ . '/../src/includes/header.php';
+require __DIR__ . '/../includes/header.php';
 ?>
 
 <section class="page-head">
@@ -132,4 +132,4 @@ require __DIR__ . '/../src/includes/header.php';
     </div>
 </section>
 
-<?php require __DIR__ . '/../src/includes/footer.php'; ?>
+<?php require __DIR__ . '/../includes/footer.php'; ?>

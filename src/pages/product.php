@@ -1,5 +1,5 @@
 <?php
-require __DIR__ . '/../src/bootstrap.php';
+require_once __DIR__ . '/../bootstrap.php';
 
 $product = find_product((string) ($_GET['slug'] ?? ''));
 if ($product === null) {
@@ -28,7 +28,7 @@ if (count($related) < 4) {
 $related = array_slice($related, 0, 4);
 $firstColor = array_key_first($product['colors']);
 
-require __DIR__ . '/../src/includes/header.php';
+require __DIR__ . '/../includes/header.php';
 ?>
 
 <section class="page-head" style="padding-bottom:0">
@@ -125,9 +125,9 @@ require __DIR__ . '/../src/includes/header.php';
             <a href="<?= e(url('shop')) ?>" class="btn btn--ghost">Alle producten</a>
         </div>
         <div class="product-grid product-grid--4">
-            <?php foreach ($related as $product) { require __DIR__ . '/../src/includes/product-card.php'; } ?>
+            <?php foreach ($related as $product) { require __DIR__ . '/../includes/product-card.php'; } ?>
         </div>
     </div>
 </section>
 
-<?php require __DIR__ . '/../src/includes/footer.php'; ?>
+<?php require __DIR__ . '/../includes/footer.php'; ?>

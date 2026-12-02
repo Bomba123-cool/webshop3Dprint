@@ -1,12 +1,7 @@
+# Alleen nodig voor Apache (XAMPP). Laravel Herd gebruikt nginx en stuurt alles al naar index.php.
 Options -Indexes
 RewriteEngine On
 
-# Zoekmachinevriendelijke URL's
-RewriteRule ^product/([a-z0-9-]+)/?$ product.php?slug=$1 [L,QSA]
-
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteCond %{REQUEST_FILENAME}.php -f
-RewriteRule ^([a-z0-9-]+)/?$ $1.php [L,QSA]
-
-ErrorDocument 404 /web/webshop3Dprint/public/404.php
+RewriteRule ^ index.php [L,QSA]
