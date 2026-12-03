@@ -110,7 +110,6 @@ require __DIR__ . '/../includes/header.php';
                     <div><strong>Openingstijden</strong><span>Ma t/m vr: 9:00 – 17:30<br>Za: 10:00 – 14:00 (alleen afhalen)</span></div>
                 </li>
             </ul>
-            <a href="<?= e(url('offerte')) ?>" class="btn btn--ghost btn--block" style="margin-top:2rem">Liever een offerte aanvragen?</a>
         </aside>
     </div>
 </section>

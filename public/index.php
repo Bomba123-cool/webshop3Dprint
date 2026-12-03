@@ -28,7 +28,6 @@ $routes = [
     'shop'                 => 'shop',
     'over-ons'             => 'over-ons',
     'contact'              => 'contact',
-    'offerte'              => 'offerte',
     'winkelwagen'          => 'cart',
     'afrekenen'            => 'checkout',
     'inloggen'             => 'login',

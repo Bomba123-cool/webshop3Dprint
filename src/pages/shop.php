@@ -28,7 +28,7 @@ require __DIR__ . '/../includes/header.php';
                 <li aria-current="page">Webshop</li>
             </ol>
             <h1 class="h2">3D-geprinte producten</h1>
-            <p class="lead">Unieke prints voor thuis, op kantoor of als vervanging van een kapot onderdeel. Staat jouw product er niet tussen? <a href="<?= e(url('offerte')) ?>" style="color:#fff;text-decoration:underline">Vraag een offerte aan</a>.</p>
+            <p class="lead">Unieke prints voor thuis, op kantoor of als vervanging van een kapot onderdeel. Staat jouw product er niet tussen? <a href="<?= e(url('contact?onderwerp=' . rawurlencode('Print op maat'))) ?>" style="color:#fff;text-decoration:underline">Neem contact op</a>.</p>
         </div>
     </div>
 </section>
@@ -111,8 +111,8 @@ require __DIR__ . '/../includes/header.php';
 
                 <div class="empty glass" id="shop-empty" hidden>
                     <h2 class="h3">Geen producten gevonden</h2>
-                    <p>Pas je filters aan of vraag een offerte aan voor een print op maat.</p>
-                    <a href="<?= e(url('offerte')) ?>" class="btn btn--light">Offerte aanvragen</a>
+                    <p>Pas je filters aan of neem contact op voor een print op maat.</p>
+                    <a href="<?= e(url('contact?onderwerp=' . rawurlencode('Print op maat'))) ?>" class="btn btn--light">Neem contact op</a>
                 </div>
             </div>
         </div>

@@ -69,10 +69,9 @@ require __DIR__ . '/../includes/header.php';
             <div class="empty glass">
                 <svg class="empty__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 7Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
                 <h2 class="h3">Je winkelwagen is leeg</h2>
-                <p>Ontdek onze 3D-geprinte producten of vraag een offerte aan voor een print op maat.</p>
+                <p>Ontdek onze 3D-geprinte producten en vind iets dat bij je past.</p>
                 <div class="cta__actions">
                     <a href="<?= e(url('shop')) ?>" class="btn btn--light">Naar de webshop</a>
-                    <a href="<?= e(url('offerte')) ?>" class="btn btn--ghost">Offerte aanvragen</a>
                 </div>
             </div>
         <?php else: ?>

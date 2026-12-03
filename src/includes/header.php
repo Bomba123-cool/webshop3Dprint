@@ -2,7 +2,7 @@
 /**
  * Verwacht $page = [
  *   'title' => 'Paginatitel', 'description' => 'Meta description',
- *   'nav' => 'home|shop|over-ons|contact|offerte|cart|account', 'path' => 'shop', 'og_type' => 'website',
+ *   'nav' => 'home|shop|over-ons|contact|cart|account', 'path' => 'shop', 'og_type' => 'website',
  *   'noindex' => true  (voor winkelwagen, afrekenen en account)
  * ]
  */
@@ -16,7 +16,6 @@ $nav = [
     'home'     => ['Home', ''],
     'shop'     => ['Webshop', 'shop'],
     'over-ons' => ['Over ons', 'over-ons'],
-    'contact'  => ['Contact', 'contact'],
 ];
 $active = $page['nav'] ?? '';
 ?>
@@ -93,7 +92,7 @@ $active = $page['nav'] ?? '';
             <?php foreach ($nav as $key => [$label, $path]): ?>
                 <li><a href="<?= e(url($path)) ?>"<?= $active === $key ? ' class="is-active" aria-current="page"' : '' ?>><?= e($label) ?></a></li>
             <?php endforeach; ?>
-            <li class="nav__mobile-only"><a href="<?= e(url('offerte')) ?>"<?= $active === 'offerte' ? ' class="is-active" aria-current="page"' : '' ?>>Offerte aanvragen</a></li>
+            <li class="nav__mobile-only"><a href="<?= e(url('contact')) ?>"<?= $active === 'contact' ? ' class="is-active" aria-current="page"' : '' ?>>Contact</a></li>
         </ul>
         <a href="<?= e(url($user ? 'account' : 'inloggen')) ?>" class="nav__icon<?= $active === 'account' ? ' is-active' : '' ?>"
            aria-label="<?= $user ? 'Mijn account' : 'Inloggen' ?>" title="<?= $user ? 'Mijn account' : 'Inloggen' ?>">
@@ -105,7 +104,7 @@ $active = $page['nav'] ?? '';
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 7Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
             <span class="nav__badge" data-cart-count<?= $cartCount ? '' : ' hidden' ?>><?= $cartCount ?></span>
         </a>
-        <a href="<?= e(url('offerte')) ?>" class="btn btn--light btn--sm nav__cta<?= $active === 'offerte' ? ' is-active' : '' ?>">Offerte</a>
+        <a href="<?= e(url('contact')) ?>" class="btn btn--light btn--sm nav__cta<?= $active === 'contact' ? ' is-active' : '' ?>">Contact</a>
     </nav>
 </header>
 

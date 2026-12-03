@@ -108,7 +108,7 @@ require __DIR__ . '/../includes/header.php';
                         <?php endif; ?>
                         <a href="<?= e(url('contact?onderwerp=' . rawurlencode('Vraag over: ' . $product['name']))) ?>" class="btn btn--ghost btn--lg">Vraag over dit product</a>
                     </div>
-                    <p class="buybox__note">Gratis verzending vanaf €50 · 30 dagen bedenktijd · Andere maat, kleur of aantal? <a href="<?= e(url('offerte?product=' . $product['slug'])) ?>">Vraag een offerte aan</a>.</p>
+                    <p class="buybox__note">Gratis verzending vanaf €50 · 30 dagen bedenktijd · Andere maat of kleur? <a href="<?= e(url('contact?onderwerp=' . rawurlencode('Vraag over: ' . $product['name']))) ?>">Neem contact op</a>.</p>
                 </form>
 
                 <dl class="specs">
@@ -137,7 +137,7 @@ require __DIR__ . '/../includes/header.php';
                     <li>Afmetingen: <?= e($product['dimensions']) ?></li>
                     <li>Beschikbaar in <?= count($product['colors']) ?> kleuren</li>
                     <li>Geprint in Nederland</li>
-                    <li>Op maat mogelijk via een offerte</li>
+                    <li>Op maat mogelijk, neem contact op</li>
                 </ul>
             </div>
         </div>

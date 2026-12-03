@@ -131,7 +131,7 @@ return [
         'popular' => 9,
         'shape' => 'ring',
         'short' => 'Lichte sleutelhanger met jouw naam, initialen of logo.',
-        'description' => 'Een stevige, lichte sleutelhanger met jouw naam, initialen of bedrijfslogo. Ideaal als cadeau of als relatiegeschenk. Vanaf 25 stuks bieden we staffelkorting: vraag hiervoor een offerte aan.',
+        'description' => 'Een stevige, lichte sleutelhanger met jouw naam, initialen of bedrijfslogo. Ideaal als cadeau of als relatiegeschenk. Vanaf 25 stuks bieden we staffelkorting: neem hiervoor contact op.',
         'material' => 'PLA',
         'dimensions' => '5 × 3 × 0,4 cm',
         'weight' => '8 g',

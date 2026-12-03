@@ -26,7 +26,7 @@ Geen frameworks of externe libraries: PHP (PDO), HTML, CSS en JavaScript.
 | `/inloggen`, `/registreren` | `src/pages/login.php`, `register.php` | Klantaccount |
 | `/account` | `src/pages/account.php` | Bestellingen, gegevens en wachtwoord |
 | `/account/bestellingen/{nummer}` | `src/pages/account-order.php` | Details van een bestelling |
-| `/over-ons`, `/contact`, `/offerte` | `src/pages/…` | Informatie en formulieren |
+| `/over-ons`, `/contact` | `src/pages/…` | Informatie en formulieren |
 | `/algemene-voorwaarden`, `/privacy`, `/retourneren` | `src/pages/legal-*.php` | Juridische pagina's |
 | alles anders | `src/pages/404.php` | Pagina niet gevonden |
 
@@ -60,6 +60,6 @@ Geen frameworks of externe libraries: PHP (PDO), HTML, CSS en JavaScript.
 ## Nog te doen
 
 - Beheeromgeving (`/admin`): bestellingen en producten beheren
-- Contact- en offerteformulier op de server verwerken en mailen
+- Contactformulier op de server verwerken en mailen
 - `sitemap.xml`, `robots.txt`, Schema.org-data, `og-image.png`
 - Echte productfoto's in plaats van de SVG-illustraties

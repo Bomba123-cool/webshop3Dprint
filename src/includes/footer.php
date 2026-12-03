@@ -23,7 +23,6 @@
                     <li><a href="<?= e(url()) ?>">Home</a></li>
                     <li><a href="<?= e(url('shop')) ?>">Webshop</a></li>
                     <li><a href="<?= e(url('over-ons')) ?>">Over ons &amp; diensten</a></li>
-                    <li><a href="<?= e(url('offerte')) ?>">Offerte aanvragen</a></li>
                     <li><a href="<?= e(url('contact')) ?>">Contact</a></li>
                     <li><a href="<?= e(url('winkelwagen')) ?>">Winkelwagen</a></li>
                     <li><a href="<?= e(url('account')) ?>">Mijn account</a></li>

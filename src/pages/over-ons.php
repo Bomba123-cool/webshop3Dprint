@@ -137,7 +137,7 @@ require __DIR__ . '/../includes/header.php';
                 <p class="plan__desc">Je hebt direct contact met de maker van je product.</p>
                 <ul class="checklist" style="margin:0">
                     <li>Gratis materiaaladvies</li>
-                    <li>Offerte binnen 24 uur</li>
+                    <li>Reactie binnen 24 uur</li>
                     <li>Digitaal voorbeeld vooraf</li>
                 </ul>
             </article>
@@ -158,10 +158,10 @@ require __DIR__ . '/../includes/header.php';
     <div class="container">
         <div class="cta glass glass--glow reveal">
             <h2 class="h2" id="cta-titel">Klaar om iets unieks te laten printen?</h2>
-            <p class="lead">Bekijk ons assortiment of vraag een offerte aan voor een print op maat.</p>
+            <p class="lead">Bekijk ons assortiment of neem contact op voor een print op maat.</p>
             <div class="cta__actions">
                 <a href="<?= e(url('shop')) ?>" class="btn btn--light btn--lg">Bekijk onze producten</a>
-                <a href="<?= e(url('offerte')) ?>" class="btn btn--ghost btn--lg">Offerte aanvragen</a>
+                <a href="<?= e(url('contact')) ?>" class="btn btn--ghost btn--lg">Neem contact op</a>
             </div>
         </div>
     </div>

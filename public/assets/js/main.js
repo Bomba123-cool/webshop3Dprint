@@ -376,7 +376,7 @@
             const honeypot = form.querySelector('input[name="website"]');
             if (honeypot && honeypot.value) return;
 
-            // TODO backend: contact- en offerteformulier naar de server sturen (PHP + e-mail).
+            // TODO backend: contactformulier naar de server sturen (PHP + e-mail).
             form.hidden = true;
             success?.classList.add('is-visible');
             success?.focus();

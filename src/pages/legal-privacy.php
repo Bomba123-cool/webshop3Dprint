@@ -11,7 +11,7 @@ $legal = [
     'h1'    => 'Privacybeleid',
     'intro' => 'Vormlab gaat zorgvuldig om met je persoonsgegevens en houdt zich aan de Algemene verordening gegevensbescherming (AVG).',
     'sections' => [
-        'Welke gegevens verzamelen we?' => '<p>Naam, e-mailadres, telefoonnummer (optioneel), bezorgadres, je bestellingen en, als je een account aanmaakt, een versleuteld wachtwoord. Bij het contact- of offerteformulier ook je bericht en eventuele bestanden.</p>',
+        'Welke gegevens verzamelen we?' => '<p>Naam, e-mailadres, telefoonnummer (optioneel), bezorgadres, je bestellingen en, als je een account aanmaakt, een versleuteld wachtwoord. Bij het contactformulier ook je bericht en eventuele bestanden.</p>',
         'Waarom gebruiken we je gegevens?' => '<ul class="checklist"><li>Om je bestelling te verwerken en te bezorgen</li><li>Om contact met je op te nemen over je bestelling of vraag</li><li>Om je account en bestelgeschiedenis bij te houden</li><li>Om te voldoen aan onze wettelijke administratieplicht</li></ul>',
         'Hoe lang bewaren we je gegevens?' => '<p>Bestelgegevens bewaren we 7 jaar vanwege de fiscale bewaarplicht. Accountgegevens bewaren we tot je je account laat verwijderen. Berichten via het contactformulier bewaren we maximaal 1 jaar.</p>',
         'Delen met anderen' => '<p>We verkopen je gegevens nooit. We delen alleen wat nodig is met PostNL (voor de bezorging) en met onze betaalprovider (voor de betaling).</p>',

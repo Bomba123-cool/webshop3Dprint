@@ -3,7 +3,7 @@ require_once __DIR__ . '/../bootstrap.php';
 
 $page = [
     'title'       => '3D-geprinte producten en 3D-printen op maat',
-    'description' => 'Vormlab maakt unieke 3D-geprinte producten voor particulieren en bedrijven: decoratie, praktische hulpmiddelen, reserveonderdelen en printen op maat. Vraag direct een offerte aan.',
+    'description' => 'Vormlab maakt unieke 3D-geprinte producten voor particulieren en bedrijven: decoratie, praktische hulpmiddelen, reserveonderdelen en printen op maat. Bestel direct online.',
     'nav'         => 'home',
     'path'        => '',
 ];
@@ -29,7 +29,7 @@ require __DIR__ . '/../includes/header.php';
                 <p class="lead">Vormlab is een 3D-printbedrijf uit Eindhoven. Wij printen decoratieve objecten, praktische hulpmiddelen, reserveonderdelen en gepersonaliseerde producten voor particulieren en bedrijven.</p>
                 <div class="hero__actions">
                     <a href="<?= e(url('shop')) ?>" class="btn btn--light btn--lg">Bekijk onze producten</a>
-                    <a href="<?= e(url('offerte')) ?>" class="btn btn--ghost btn--lg">Vraag een offerte aan</a>
+                    <a href="<?= e(url('over-ons')) ?>" class="btn btn--ghost btn--lg">Meer over ons</a>
                 </div>
             </div>
             <div class="hero__stats">
@@ -80,9 +80,9 @@ require __DIR__ . '/../includes/header.php';
                     <li>Gratis advies over materiaal</li>
                     <li>Gepersonaliseerde producten</li>
                     <li>Reserveonderdelen nagemaakt</li>
-                    <li>Offerte binnen 24 uur</li>
+                    <li>Reactie binnen 24 uur</li>
                 </ul>
-                <a href="<?= e(url('offerte')) ?>" class="btn btn--light">Offerte aanvragen</a>
+                <a href="<?= e(url('contact?onderwerp=' . rawurlencode('Print op maat'))) ?>" class="btn btn--light">Neem contact op</a>
             </article>
 
             <article class="plan glass glass--glow reveal">
@@ -168,9 +168,9 @@ require __DIR__ . '/../includes/header.php';
         <div class="cta glass glass--glow reveal">
             <span class="eyebrow">Iets unieks nodig?</span>
             <h2 class="h2" id="cta-titel">Heb je een idee dat nog niet in de webshop staat?</h2>
-            <p class="lead">Stuur ons je 3D-bestand of omschrijving en ontvang binnen 24 uur een vrijblijvende offerte.</p>
+            <p class="lead">Stuur ons een bericht met je idee, dan reageren we binnen 24 uur.</p>
             <div class="cta__actions">
-                <a href="<?= e(url('offerte')) ?>" class="btn btn--light btn--lg">Vraag een offerte aan</a>
+                <a href="<?= e(url('contact?onderwerp=' . rawurlencode('Print op maat'))) ?>" class="btn btn--light btn--lg">Neem contact op</a>
                 <a href="<?= e(url('over-ons')) ?>" class="btn btn--ghost btn--lg">Meer over ons</a>
             </div>
         </div>
