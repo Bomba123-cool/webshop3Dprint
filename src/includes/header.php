@@ -2,10 +2,14 @@
 /**
  * Verwacht $page = [
  *   'title' => 'Paginatitel', 'description' => 'Meta description',
- *   'nav' => 'home|shop|over-ons|contact|offerte', 'path' => 'shop', 'og_type' => 'website'
+ *   'nav' => 'home|shop|over-ons|contact|offerte|cart|account', 'path' => 'shop', 'og_type' => 'website',
+ *   'noindex' => true  (voor winkelwagen, afrekenen en account)
  * ]
  */
+$config    = $GLOBALS['config'];
 $siteName  = $config['site_name'];
+$cartCount = cart_count();
+$user      = current_user();
 $pageTitle = $page['title'] . ' | ' . $siteName;
 $canonical = absolute_url($page['path'] ?? '');
 $nav = [
@@ -25,6 +29,8 @@ $active = $page['nav'] ?? '';
     <title><?= e($pageTitle) ?></title>
     <meta name="description" content="<?= e($page['description']) ?>">
     <link rel="canonical" href="<?= e($canonical) ?>">
+    <?php if (!empty($page['noindex'])): ?><meta name="robots" content="noindex, nofollow"><?php endif; ?>
+    <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
 
     <meta property="og:type" content="<?= e($page['og_type'] ?? 'website') ?>">
     <meta property="og:site_name" content="<?= e($siteName) ?>">
@@ -40,7 +46,7 @@ $active = $page['nav'] ?? '';
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<?= e(url('assets/css/style.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset('assets/css/style.css')) ?>">
 </head>
 <body class="<?= e($page['body_class'] ?? '') ?>">
 <a class="skip-link" href="#main">Direct naar de inhoud</a>
@@ -87,9 +93,26 @@ $active = $page['nav'] ?? '';
             <?php foreach ($nav as $key => [$label, $path]): ?>
                 <li><a href="<?= e(url($path)) ?>"<?= $active === $key ? ' class="is-active" aria-current="page"' : '' ?>><?= e($label) ?></a></li>
             <?php endforeach; ?>
+            <li class="nav__mobile-only"><a href="<?= e(url('offerte')) ?>"<?= $active === 'offerte' ? ' class="is-active" aria-current="page"' : '' ?>>Offerte aanvragen</a></li>
         </ul>
+        <a href="<?= e(url($user ? 'account' : 'inloggen')) ?>" class="nav__icon<?= $active === 'account' ? ' is-active' : '' ?>"
+           aria-label="<?= $user ? 'Mijn account' : 'Inloggen' ?>" title="<?= $user ? 'Mijn account' : 'Inloggen' ?>">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+            <?php if ($user): ?><span class="nav__dot" aria-hidden="true"></span><?php endif; ?>
+        </a>
+        <a href="<?= e(url('winkelwagen')) ?>" class="nav__icon<?= $active === 'cart' ? ' is-active' : '' ?>" data-cart-link
+           aria-label="Winkelwagen, <?= $cartCount ?> <?= $cartCount === 1 ? 'product' : 'producten' ?>" title="Winkelwagen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 7Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+            <span class="nav__badge" data-cart-count<?= $cartCount ? '' : ' hidden' ?>><?= $cartCount ?></span>
+        </a>
         <a href="<?= e(url('offerte')) ?>" class="btn btn--light btn--sm nav__cta<?= $active === 'offerte' ? ' is-active' : '' ?>">Offerte</a>
     </nav>
 </header>
+
+<div class="toasts" aria-live="polite" data-toasts>
+    <?php foreach (take_flashes() as $flash): ?>
+        <div class="toast toast--<?= e($flash['type']) ?>" role="status"><?= e($flash['message']) ?></div>
+    <?php endforeach; ?>
+</div>
 
 <main id="main">

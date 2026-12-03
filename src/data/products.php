@@ -1,8 +1,10 @@
 <?php
-// Tijdelijke productdata. Later komt dit uit de database.
+// Startdata voor de database. Wordt alleen gebruikt door bin/setup.php.
+// De website zelf leest de producten uit MySQL.
 return [
     [
         'slug' => 'spiraalvaas-helix',
+        'stock' => 25,
         'name' => 'Spiraalvaas Helix',
         'category' => 'decoratie',
         'price' => 24.95,
@@ -17,6 +19,7 @@ return [
     ],
     [
         'slug' => 'plantenpot-hexa',
+        'stock' => 12,
         'name' => 'Geometrische plantenpot Hexa',
         'category' => 'decoratie',
         'price' => 18.50,
@@ -31,6 +34,7 @@ return [
     ],
     [
         'slug' => 'bureaulamp-lumen',
+        'stock' => 3,
         'name' => 'Lampenkap Lumen',
         'category' => 'decoratie',
         'price' => 34.95,
@@ -45,6 +49,7 @@ return [
     ],
     [
         'slug' => 'telefoonstandaard-dock',
+        'stock' => 40,
         'name' => 'Telefoonstandaard Dock',
         'category' => 'praktisch',
         'price' => 12.95,
@@ -59,6 +64,7 @@ return [
     ],
     [
         'slug' => 'kabelorganizer-set',
+        'stock' => 60,
         'name' => 'Kabelorganizer set (5 stuks)',
         'category' => 'praktisch',
         'price' => 9.95,
@@ -73,6 +79,7 @@ return [
     ],
     [
         'slug' => 'tandwiel-gear-m2',
+        'stock' => 30,
         'name' => 'Tandwiel Gear M2',
         'category' => 'reserveonderdelen',
         'price' => 7.50,
@@ -87,6 +94,7 @@ return [
     ],
     [
         'slug' => 'bevestigingsklem-set',
+        'stock' => 18,
         'name' => 'Bevestigingsklemmen (set van 4)',
         'category' => 'reserveonderdelen',
         'price' => 6.95,
@@ -101,6 +109,7 @@ return [
     ],
     [
         'slug' => 'naambordje-op-maat',
+        'stock' => 15,
         'name' => 'Naambordje op maat',
         'category' => 'gepersonaliseerd',
         'price' => 19.95,
@@ -115,6 +124,7 @@ return [
     ],
     [
         'slug' => 'sleutelhanger-gepersonaliseerd',
+        'stock' => 100,
         'name' => 'Gepersonaliseerde sleutelhanger',
         'category' => 'gepersonaliseerd',
         'price' => 5.95,

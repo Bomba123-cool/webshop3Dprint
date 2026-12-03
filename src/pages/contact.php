@@ -29,7 +29,8 @@ require __DIR__ . '/../includes/header.php';
 <section class="section--tight">
     <div class="container form-layout">
         <div class="form-card glass reveal">
-            <form id="contact-form" data-validate novalidate method="post" action="#" enctype="multipart/form-data">
+            <form id="contact-form" data-validate data-demo novalidate method="post" action="#" enctype="multipart/form-data">
+                <?= csrf_field() ?>
                 <h2 class="h3" style="font-size:1.4rem;margin-bottom:1.5rem">Stuur een bericht</h2>
                 <div class="form-alert" role="alert" data-form-alert>Niet alle velden zijn juist ingevuld. Controleer de gemarkeerde velden.</div>
 

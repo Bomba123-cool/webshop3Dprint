@@ -5,6 +5,7 @@
     const $ = (sel, root = document) => root.querySelector(sel);
     const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const euro = (n) => '€' + n.toFixed(2).replace('.', ',');
 
     /* ---------- Achtergrond + header bij scrollen ---------- */
     const root = document.documentElement;
@@ -38,13 +39,29 @@
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
     }
 
+    /* ---------- Meldingen (toasts) ---------- */
+    const toastBox = $('[data-toasts]');
+    function hideToast(toast) {
+        toast.classList.add('is-leaving');
+        setTimeout(() => toast.remove(), 300);
+    }
+    function showToast(type, message) {
+        if (!toastBox) return;
+        const toast = document.createElement('div');
+        toast.className = `toast toast--${type}`;
+        toast.setAttribute('role', 'status');
+        toast.textContent = message;
+        toastBox.appendChild(toast);
+        setTimeout(() => hideToast(toast), 5000);
+    }
+    $$('.toast').forEach((t) => setTimeout(() => hideToast(t), 5000));
+
     /* ---------- Elementen laten verschijnen bij scrollen ---------- */
     const reveals = $$('.reveal');
     if ('IntersectionObserver' in window && !reducedMotion) {
         const io = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
                 if (!entry.isIntersecting) return;
-                // kleine vertraging per element in dezelfde rij
                 const siblings = [...entry.target.parentElement.children].filter((el) => el.classList.contains('reveal'));
                 entry.target.style.transitionDelay = `${Math.min(siblings.indexOf(entry.target), 4) * 80}ms`;
                 entry.target.classList.add('is-visible');
@@ -64,6 +81,75 @@
         });
     });
 
+    /* ---------- Bevestiging vragen (bijv. winkelwagen leegmaken) ---------- */
+    $$('[data-confirm]').forEach((btn) => btn.addEventListener('click', (e) => {
+        if (!window.confirm(btn.dataset.confirm)) e.preventDefault();
+    }));
+
+    /* ---------- Aantal-knoppen (− 1 +) ---------- */
+    $$('[data-stepper]').forEach((stepper) => {
+        const input = $('input', stepper);
+        const buttons = $$('[data-step]', stepper);
+        const update = () => {
+            const v = Number(input.value), min = Number(input.min || 0), max = Number(input.max || 99);
+            buttons[0].disabled = v <= Math.max(min, input.closest('[data-autosubmit]') ? 0 : 1);
+            buttons[1].disabled = v >= max;
+        };
+        buttons.forEach((btn) => btn.addEventListener('click', () => {
+            const min = Number(input.min || 0), max = Number(input.max || 99);
+            input.value = Math.min(max, Math.max(min, (Number(input.value) || 0) + Number(btn.dataset.step)));
+            input.dispatchEvent(new Event('change', { bubbles: true }));
+            update();
+        }));
+        input.addEventListener('input', update);
+        update();
+    });
+
+    /* ---------- Winkelwagen: aantal wijzigen = automatisch opslaan ---------- */
+    $$('form[data-autosubmit]').forEach((form) => {
+        let timer;
+        form.addEventListener('change', () => {
+            clearTimeout(timer);
+            timer = setTimeout(() => form.requestSubmit(), 450);
+        });
+    });
+
+    /* ---------- In winkelwagen zonder de pagina te verlaten ---------- */
+    function setCartCount(count) {
+        $$('[data-cart-count]').forEach((badge) => {
+            badge.textContent = count;
+            badge.hidden = count === 0;
+            badge.classList.remove('is-bumped');
+            void badge.offsetWidth; // animatie opnieuw starten
+            badge.classList.add('is-bumped');
+        });
+        $$('[data-cart-link]').forEach((link) => link.setAttribute('aria-label', `Winkelwagen, ${count} ${count === 1 ? 'product' : 'producten'}`));
+    }
+
+    $$('form[data-cart-form]').forEach((form) => {
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const button = $('button[type="submit"]', form);
+            button.disabled = true;
+            try {
+                // getAttribute: form.action zou het verborgen veld name="action" teruggeven
+                const res = await fetch(form.getAttribute('action'), {
+                    method: 'POST',
+                    body: new FormData(form),
+                    headers: { Accept: 'application/json' },
+                    credentials: 'same-origin',
+                });
+                const data = await res.json();
+                if (data.ok) setCartCount(data.count);
+                showToast(data.ok ? 'success' : 'error', data.message);
+            } catch {
+                form.submit(); // geen verbinding met JS-route: gewoon het formulier versturen
+            } finally {
+                button.disabled = false;
+            }
+        });
+    });
+
     /* ---------- Webshop: zoeken, filteren, sorteren ---------- */
     const shop = $('#shop');
     if (shop) {
@@ -80,7 +166,6 @@
         const catBoxes = $$('input[name="categorie"]', shop);
         const matBoxes = $$('input[name="materiaal"]', shop);
 
-        // Filters overnemen uit de URL, bijv. shop?categorie=decoratie
         const params = new URLSearchParams(location.search);
         const urlCats = (params.get('categorie') || '').split(',').filter(Boolean);
         catBoxes.forEach((b) => { b.checked = urlCats.includes(b.value); });
@@ -116,7 +201,6 @@
             count.textContent = visible === 1 ? '1 product' : `${visible} producten`;
             empty.hidden = visible > 0;
 
-            // URL bijwerken zodat de selectie te delen is
             const next = new URLSearchParams();
             if (cats.length) next.set('categorie', cats.join(','));
             if (q) next.set('q', q);
@@ -148,43 +232,62 @@
     if (product) {
         const variants = $$('[data-variant]', product);
         const thumbs = $$('.gallery__thumb', product);
-        const swatches = $$('.swatch', product);
+        const radios = $$('input[name="kleur"]', product);
         const colorName = $('[data-color-name]', product);
-        const orderLink = $('[data-order-link]', product);
 
         const select = (color) => {
             // SVG-elementen hebben geen .hidden-property, dus het attribuut zelf wisselen
             variants.forEach((v) => v.toggleAttribute('hidden', v.dataset.variant !== color));
             thumbs.forEach((t) => t.classList.toggle('is-active', t.dataset.color === color));
-            swatches.forEach((s) => s.setAttribute('aria-checked', String(s.dataset.color === color)));
-            colorName.textContent = color;
-            const href = new URL(orderLink.href);
-            href.searchParams.set('kleur', color);
-            orderLink.href = href.toString();
+            radios.forEach((r) => { r.checked = r.value === color; });
+            if (colorName) colorName.textContent = color;
         };
-        [...thumbs, ...swatches].forEach((el) => el.addEventListener('click', () => select(el.dataset.color)));
-
-        // Pijltjestoetsen in de kleurkeuze (radiogroup)
-        swatches.forEach((s, i) => s.addEventListener('keydown', (e) => {
-            const dir = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-            if (!dir) return;
-            e.preventDefault();
-            const next = swatches[(i + dir + swatches.length) % swatches.length];
-            next.focus();
-            select(next.dataset.color);
-        }));
+        radios.forEach((r) => r.addEventListener('change', () => select(r.value)));
+        thumbs.forEach((t) => t.addEventListener('click', () => select(t.dataset.color)));
     }
 
-    /* ---------- Formulieren: validatie ---------- */
+    /* ---------- Afrekenen: verzending en betaling ---------- */
+    const checkout = $('form[data-checkout]');
+    if (checkout) {
+        const address = $('[data-address]', checkout);
+        const pickupNote = $('[data-pickup]', checkout);
+        const pickupOnly = $('[data-pickup-only]', checkout);
+        const shippingCost = $('[data-shipping-cost]');
+        const totalEl = $('[data-total]');
+        const subtotal = Number(checkout.dataset.subtotal);
+
+        const update = () => {
+            const chosen = $('input[name="shipping"]:checked', checkout);
+            const pickup = chosen?.value === 'afhalen';
+            address.hidden = pickup;
+            pickupNote.hidden = !pickup;
+            $$('[data-required-shipping]', checkout).forEach((input) => { input.required = !pickup; });
+
+            const cash = $('input', pickupOnly);
+            pickupOnly.classList.toggle('is-disabled', !pickup);
+            cash.disabled = !pickup;
+            if (!pickup && cash.checked) $('input[name="payment"][value="ideal"]', checkout).checked = true;
+
+            const cost = Number(chosen?.dataset.cost || 0);
+            shippingCost.textContent = cost > 0 ? euro(cost) : 'Gratis';
+            totalEl.textContent = euro(subtotal + cost);
+        };
+        $$('input[name="shipping"]', checkout).forEach((r) => r.addEventListener('change', update));
+        update();
+    }
+
+    /* ---------- Formulieren: validatie in de browser ---------- */
     const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
     function validateField(input) {
         const field = input.closest('.field');
-        if (!field) return true;
+        if (!field || input.disabled || input.closest('[hidden]')) return true;
         const value = input.value.trim();
         let ok = true;
 
-        if (input.type === 'file') {
+        if (input.type === 'checkbox') {
+            ok = !input.required || input.checked;
+        } else if (input.type === 'file') {
             const file = input.files[0];
             if (file) {
                 const ext = file.name.split('.').pop().toLowerCase();
@@ -196,8 +299,9 @@
             ok = false;
         } else if (value) {
             if (input.type === 'email') ok = emailRe.test(value);
-            else if (input.minLength > 0 && value.length < input.minLength) ok = false;
+            else if (input.minLength > 0 && input.value.length < input.minLength) ok = false;
             else if (input.dataset.pattern && !new RegExp(input.dataset.pattern).test(value)) ok = false;
+            else if (input.dataset.match) ok = input.value === input.form.elements[input.dataset.match].value;
             else if (input.type === 'number') {
                 const n = Number(value);
                 ok = Number.isInteger(n) && (input.min === '' || n >= Number(input.min)) && (input.max === '' || n <= Number(input.max));
@@ -208,6 +312,7 @@
         input.setAttribute('aria-invalid', String(!ok));
         const error = field.querySelector('.field__error');
         if (error) {
+            if (!error.id) error.id = `err-${input.name || Math.random().toString(36).slice(2)}`;
             if (!ok) input.setAttribute('aria-describedby', error.id);
             else input.removeAttribute('aria-describedby');
         }
@@ -217,12 +322,16 @@
     $$('form[data-validate]').forEach((form) => {
         const inputs = $$('.field input, .field textarea, .field select', form);
         const alertBox = $('[data-form-alert]', form);
-        const success = form.parentElement.querySelector('[data-form-success]');
+        const isDemo = form.hasAttribute('data-demo');
+        const success = isDemo ? form.parentElement.querySelector('[data-form-success]') : null;
 
         inputs.forEach((input) => {
-            input.addEventListener('blur', () => { if (input.value) validateField(input); });
+            input.addEventListener('blur', () => { if (input.value && input.type !== 'checkbox') validateField(input); });
             input.addEventListener('input', () => {
                 if (input.closest('.field')?.classList.contains('has-error')) validateField(input);
+            });
+            input.addEventListener('change', () => {
+                if (input.type === 'checkbox') validateField(input);
             });
         });
 
@@ -245,25 +354,32 @@
         });
 
         form.addEventListener('submit', (e) => {
-            e.preventDefault();
             const results = inputs.map(validateField);
             const firstInvalid = inputs[results.indexOf(false)];
 
             if (firstInvalid) {
-                alertBox.classList.add('is-visible');
+                e.preventDefault();
+                alertBox?.classList.add('is-visible');
                 firstInvalid.focus();
                 return;
             }
-            alertBox.classList.remove('is-visible');
+            alertBox?.classList.remove('is-visible');
 
-            // Honeypot: bots vullen dit verborgen veld in
+            // Echte formulieren (afrekenen, inloggen …) gaan gewoon naar de server
+            if (!isDemo) {
+                const button = $('button[type="submit"]', form);
+                if (button) setTimeout(() => { button.disabled = true; }, 0); // niet twee keer versturen
+                return;
+            }
+
+            e.preventDefault();
             const honeypot = form.querySelector('input[name="website"]');
             if (honeypot && honeypot.value) return;
 
-            // TODO backend: formulier naar de server sturen (PHP + e-mail).
+            // TODO backend: contact- en offerteformulier naar de server sturen (PHP + e-mail).
             form.hidden = true;
-            success.classList.add('is-visible');
-            success.focus();
+            success?.classList.add('is-visible');
+            success?.focus();
         });
     });
 })();

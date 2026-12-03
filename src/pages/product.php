@@ -61,29 +61,55 @@ require __DIR__ . '/../includes/header.php';
             </div>
 
             <div class="product__info">
-                <span class="pill"><span class="pill__dot"></span> Op voorraad · binnen 2 werkdagen verzonden</span>
+                <?php [$stockState, $stockText] = stock_label($product['stock']); ?>
+                <span class="pill pill--<?= e($stockState) ?>"><span class="pill__dot"></span> <?= e($stockText) ?></span>
                 <h1 class="h1"><?= e($product['name']) ?></h1>
                 <p class="lead"><?= e($product['short']) ?></p>
 
-                <div class="buybox glass">
+                <form class="buybox glass" method="post" action="<?= e(url('winkelwagen')) ?>" data-cart-form>
+                    <?= csrf_field() ?>
+                    <input type="hidden" name="action" value="add">
+                    <input type="hidden" name="product_id" value="<?= $product['id'] ?>">
+                    <input type="hidden" name="terug" value="product/<?= e($product['slug']) ?>">
+
                     <p class="product__price"><?= price($product['price']) ?><small>incl. btw</small></p>
 
-                    <div class="buybox__row">
-                        <span class="buybox__label" id="color-label">Kleur: <strong data-color-name><?= e($firstColor) ?></strong></span>
-                        <div class="swatches" role="radiogroup" aria-labelledby="color-label">
+                    <fieldset class="buybox__row">
+                        <legend class="buybox__label">Kleur: <strong data-color-name><?= e($firstColor) ?></strong></legend>
+                        <div class="swatches">
                             <?php foreach ($product['colors'] as $name => $hex): ?>
-                                <button type="button" class="swatch" role="radio" style="--swatch: <?= e($hex) ?>"
-                                        aria-checked="<?= $name === $firstColor ? 'true' : 'false' ?>" aria-label="<?= e($name) ?>" data-color="<?= e($name) ?>"></button>
+                                <label class="swatch" style="--swatch: <?= e($hex) ?>" title="<?= e($name) ?>">
+                                    <input type="radio" name="kleur" value="<?= e($name) ?>"<?= $name === $firstColor ? ' checked' : '' ?>>
+                                    <span class="visually-hidden"><?= e($name) ?></span>
+                                </label>
                             <?php endforeach; ?>
                         </div>
-                    </div>
+                    </fieldset>
+
+                    <?php if ($product['stock'] > 0): ?>
+                        <div class="buybox__row">
+                            <label class="buybox__label" for="qty">Aantal</label>
+                            <div class="stepper" data-stepper>
+                                <button type="button" class="stepper__btn" data-step="-1" aria-label="Eén minder">−</button>
+                                <input class="stepper__input" type="number" id="qty" name="aantal" value="1" min="1" max="<?= min(MAX_QTY_PER_LINE, $product['stock']) ?>" inputmode="numeric">
+                                <button type="button" class="stepper__btn" data-step="1" aria-label="Eén meer">+</button>
+                            </div>
+                        </div>
+                    <?php endif; ?>
 
                     <div class="buybox__actions">
-                        <a href="<?= e(url('offerte?product=' . $product['slug'] . '&kleur=' . rawurlencode($firstColor))) ?>" class="btn btn--light btn--lg" data-order-link>Bestelling aanvragen</a>
+                        <?php if ($product['stock'] > 0): ?>
+                            <button type="submit" class="btn btn--light btn--lg">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 7Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+                                In winkelwagen
+                            </button>
+                        <?php else: ?>
+                            <button type="button" class="btn btn--light btn--lg" disabled>Uitverkocht</button>
+                        <?php endif; ?>
                         <a href="<?= e(url('contact?onderwerp=' . rawurlencode('Vraag over: ' . $product['name']))) ?>" class="btn btn--ghost btn--lg">Vraag over dit product</a>
                     </div>
-                    <p class="buybox__note">Gratis verzending vanaf €50 · 30 dagen bedenktijd · Andere maat of kleur? Vraag het ons.</p>
-                </div>
+                    <p class="buybox__note">Gratis verzending vanaf €50 · 30 dagen bedenktijd · Andere maat, kleur of aantal? <a href="<?= e(url('offerte?product=' . $product['slug'])) ?>">Vraag een offerte aan</a>.</p>
+                </form>
 
                 <dl class="specs">
                     <div class="spec"><dt>Materiaal</dt><dd><?= e($product['material']) ?></dd></div>

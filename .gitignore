@@ -20,3 +20,5 @@ node_modules/
 # Загруженные пользователями файлы
 public/uploads/*
 !public/uploads/.gitkeep
+storage/logs/*
+!storage/logs/.gitkeep

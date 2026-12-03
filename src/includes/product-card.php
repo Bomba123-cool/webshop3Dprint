@@ -10,6 +10,7 @@
     </a>
     <div class="product-card__body">
         <p class="product-card__cat"><?= e(categories()[$product['category']]) ?> · <?= e($product['material']) ?></p>
+        <?php if ($product['stock'] <= 0): ?><span class="tag tag--out">Uitverkocht</span><?php elseif ($product['stock'] <= 5): ?><span class="tag tag--low">Nog <?= $product['stock'] ?> op voorraad</span><?php endif; ?>
         <h3 class="product-card__title"><a href="<?= e(url('product/' . $product['slug'])) ?>"><?= e($product['name']) ?></a></h3>
         <p class="product-card__desc"><?= e($product['short']) ?></p>
         <div class="product-card__foot">

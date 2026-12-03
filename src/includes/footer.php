@@ -25,6 +25,8 @@
                     <li><a href="<?= e(url('over-ons')) ?>">Over ons &amp; diensten</a></li>
                     <li><a href="<?= e(url('offerte')) ?>">Offerte aanvragen</a></li>
                     <li><a href="<?= e(url('contact')) ?>">Contact</a></li>
+                    <li><a href="<?= e(url('winkelwagen')) ?>">Winkelwagen</a></li>
+                    <li><a href="<?= e(url('account')) ?>">Mijn account</a></li>
                 </ul>
             </nav>
 
@@ -49,12 +51,17 @@
 
             <div class="footer__bottom">
                 <p>&copy; <?= date('Y') ?> <?= e($config['site_name']) ?>. Alle rechten voorbehouden.</p>
+                <ul class="footer__legal">
+                    <li><a href="<?= e(url('algemene-voorwaarden')) ?>">Algemene voorwaarden</a></li>
+                    <li><a href="<?= e(url('privacy')) ?>">Privacy</a></li>
+                    <li><a href="<?= e(url('retourneren')) ?>">Retourneren</a></li>
+                </ul>
                 <p>KvK 12345678 · BTW NL001234567B01</p>
             </div>
         </div>
     </div>
 </footer>
 
-<script src="<?= e(url('assets/js/main.js')) ?>" defer></script>
+<script src="<?= e(asset('assets/js/main.js')) ?>" defer></script>
 </body>
 </html>
